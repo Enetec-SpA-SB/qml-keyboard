@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Keyboard>
+    <Row>
+        <Key labels = "q|" ratio = "1" color = "#191919"/>
+        <Key labels = "w|" ratio = "1" color = "#191919"/>
+        <Key labels = "e|êëèé" ratio = "1" color = "#191919"/>
+        <Key labels = "r|" ratio = "1" color = "#191919"/>
+        <Key labels = "t|" ratio = "1" color = "#191919"/>
+        <Key labels = "y|" ratio = "1" color = "#191919"/>
+        <Key labels = "u|üûùú" ratio = "1" color = "#191919"/>
+        <Key labels = "i|ìí" ratio = "1" color = "#191919"/>
+        <Key labels = "o|øöõôðòó" ratio = "1" color = "#191919"/>
+        <Key labels = "p|" ratio = "1" color = "#191919"/>
+    </Row>
+    <Row>
+        <Key labels = "a|äåãâàáæ" ratio = "1" color = "#191919"/>
+        <Key labels = "s|š" ratio = "1" color = "#191919"/>
+        <Key labels = "d|" ratio = "1" color = "#191919"/>
+        <Key labels = "f|" ratio = "1" color = "#191919"/>
+        <Key labels = "g|" ratio = "1" color = "#191919"/>
+        <Key labels = "h|" ratio = "1" color = "#191919"/>
+        <Key labels = "j|" ratio = "1" color = "#191919"/>
+        <Key labels = "k|" ratio = "1" color = "#191919"/>
+        <Key labels = "l|" ratio = "1" color = "#191919"/>
+		<Key labels = "⌫!backspace" icon = "icons/back.svg" ratio = "1" color = "#333333"/>
+    </Row>
+    <Row>
+        <Key labels = "&#8593;!shift" ratio = "1" icon = "icons/shift.svg" checkable = "true" color = "#333333"/>
+        <Key labels = "z|ž" ratio = "1" color = "#191919"/>
+        <Key labels = "x|" ratio = "1" color = "#191919"/>
+        <Key labels = "c|" ratio = "1" color = "#191919"/>
+        <Key labels = "v|" ratio = "1" color = "#191919"/>
+        <Key labels = "b|" ratio = "1" color = "#191919"/>
+        <Key labels = "n|ñ" ratio = "1" color = "#191919"/>
+        <Key labels = "m|" ratio = "1" color = "#191919"/>
+        <Key labels = "↵!enter" icon = "icons/check.svg" ratio = "2" color = "#BAB143"/>
+    </Row>
+    <Row>
+        <Key labels = "123#!source:keyboard_365_num.xml" ratio = "2" color = "#333333"/>
+        <Key labels = " !space" ratio = "6" color = "#333333"/>
+        <Key labels = "exit!exit" icon = "icons/exit.svg" ratio = "2" color = "#333333"/>
+    </Row>
+</Keyboard>

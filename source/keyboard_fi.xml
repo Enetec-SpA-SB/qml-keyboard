@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Keyboard>
+    <Row>
+        <Key labels = "q|1" ratio = "0.9"/>
+        <Key labels = "w|2" ratio = "0.9"/>
+        <Key labels = "e|3" ratio = "0.9"/>
+        <Key labels = "r|4" ratio = "0.9"/>
+        <Key labels = "t|5" ratio = "0.9"/>
+        <Key labels = "y|6" ratio = "0.9"/>
+        <Key labels = "u|7" ratio = "0.9"/>
+        <Key labels = "i|8" ratio = "0.9"/>
+        <Key labels = "o|9" ratio = "0.9"/>
+        <Key labels = "p|0" ratio = "0.9"/>
+        <Key labels = "å|?" ratio = "0.9"/>
+    </Row>
+    <Row>
+        <Key labels = "a|%`~" ratio = "0.9"/>
+        <Key labels = "s|^|" ratio = "0.9"/>
+        <Key labels = "d|*\" ratio = "0.9"/>
+        <Key labels = "f|{+" ratio = "0.9"/>
+        <Key labels = "g|}-" ratio = "0.9"/>
+        <Key labels = "h|[=" ratio = "0.9"/>
+        <Key labels = "j|]_" ratio = "0.9"/>
+        <Key labels = "k|()" ratio = "0.9"/>
+        <Key labels = "l|&apos;&quot;" ratio = "0.9"/>
+        <Key labels = "ö|/" ratio = "0.9"/>
+        <Key labels = "ä|" ratio = "0.9"/>
+    </Row>
+    <Row>
+        <Key labels = "⇑!shift" ratio = "1.5" checkable = "true"/>
+        <Key labels = "z|@" ratio = "1"/>
+        <Key labels = "x|$" ratio = "1"/>
+        <Key labels = "c|!" ratio = "1"/>
+        <Key labels = "v|;" ratio = "1"/>
+        <Key labels = "b|:" ratio = "1"/>
+        <Key labels = "n|&lt;" ratio = "1"/>
+        <Key labels = "m|&gt;" ratio = "1"/>
+        <Key labels = "⌫!backspace" ratio = "1.5"/>
+    </Row>
+    <Row>
+        <Key labels = "123!source:keyboard_num.xml" ratio = "1.5"/>
+        <Key labels = "Fi!source:keyboard_us.xml" ratio = "1"/>
+        <Key labels = " !space" ratio = "5"/>
+        <Key labels = ".|," ratio = "1"/>
+        <Key labels = "↵!enter" ratio = "1.5"/>
+    </Row>
+</Keyboard>

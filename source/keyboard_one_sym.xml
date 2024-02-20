@@ -37,7 +37,7 @@
     <Row>
         <Key labels = "ABC!source:keyboard_one.xml" ratio = "2.25"/>
         <Key labels = "&lt;" ratio = "1"/>
-        <Key labels = " |" ratio = "3.5"/>
+        <Key labels = " !space" ratio = "3.5"/>
         <Key labels = "&gt;|" ratio = "1"/>
         <Key labels = "↵!enter" ratio = "2.25"/>
     </Row>

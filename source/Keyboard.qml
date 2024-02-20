@@ -13,67 +13,32 @@ Item {
     property string source: "keyboard_one.xml"
     property var target;
 
-    property color backgroundColor: "black"
+    property color keyPressedColor: "grey" // secondary labels
 
-    property var keyImageLeft: ""
-    property var keyImageRight: ""
-    property var keyImageCenter: ""
+    property int keyBounds: 5
+    property int keyRadius: 10
 
-    property color keyColor: "#404040"
-    property color keyPressedColor: "grey"
-    property int keyBounds: 2
-    property var keyPressedColorOpacity: 1
-
-    property var mainFontFamily: "Roboto"
+    property var mainFontFamily: "Droid Sans"
     property color mainFontColor: "white"
-    property int mainFontSize: 59
+    property int mainFontSize: 24
 
-    property var secondaryFontFamily: "Roboto"
-    property color secondaryFontColor: "white"
-    property int secondaryFontSize: 30
-
-    property bool secondaryLabelsVisible: false
     property bool doSwitchSource: true
 
     property bool allUpperCase: false
+    property bool allUpperCaseFixed: false
 
     signal keyClicked(string key)
     signal switchSource(string source)
     signal enterClicked()
+    signal exitClicked()
 
-    Rectangle {
+    Item {
         id: root
         anchors.fill: parent
-        color: backgroundColor
-
         property int keyWidth: keyboard.width / columns;
         property int keyHeight: keyboard.height / rows;
 
         property int xmlIndex: 1
-
-        Text {
-            id: proxyMainTextItem
-            color: keyboard.mainFontColor
-            font.pixelSize: keyboard.mainFontSize
-            font.weight: Font.Light
-            font.family: keyboard.mainFontFamily
-            font.capitalization: keyboard.allUpperCase ? Font.AllUppercase :
-                                                     Font.MixedCase
-            verticalAlignment: Text.AlignVCenter
-            horizontalAlignment: Text.AlignHCenter
-        }
-
-        Text {
-            id: proxySecondaryTextItem
-            color: keyboard.secondaryFontColor
-            font.pixelSize: keyboard.secondaryFontSize
-            font.weight: Font.Light
-            font.family: keyboard.secondaryFontFamily
-            font.capitalization: keyboard.allUpperCase ? Font.AllUppercase :
-                                                     Font.MixedCase
-            verticalAlignment: Text.AlignVCenter
-            horizontalAlignment: Text.AlignHCenter
-        }
 
         Column {
             id: column
@@ -111,25 +76,29 @@ Item {
                             XmlRole { name: "ratio"; query: "@ratio/number()" }
                             XmlRole { name: "icon"; query: "@icon/string()" }
                             XmlRole { name: "checkable"; query: "@checkable/string()" }
+                            XmlRole { name: "color"; query: "@color/string()" }
                         }
 
-                        Key {
+                        CustomKey {
                             id: key
                             width: root.keyWidth * ratio
                             height: root.keyHeight
                             iconSource: icon
-                            mainFontFamily: proxyMainTextItem.font
-                            mainFontColor: proxyMainTextItem.color
-                            secondaryFontFamily: proxySecondaryTextItem.font
-                            secondaryFontColor: proxySecondaryTextItem.color
-                            secondaryLabelVisible: keyboard.secondaryLabelsVisible
-                            keyColor: keyboard.keyColor
-                            keyImageLeft: keyboard.keyImageLeft
-                            keyImageRight: keyboard.keyImageRight
-                            keyImageCenter: keyboard.keyImageCenter
+                            mainFontFamily: keyboard.mainFontFamily //proxyMainTextItem.font
+                            mainFontColor: keyboard.mainFontColor //proxyMainTextItem.color
+                            mainFontSize: keyboard.mainFontSize //proxyMainTextItem.font.pointSize
+//                            secondaryFontFamily: proxySecondaryTextItem.font
+//                            secondaryFontColor: proxySecondaryTextItem.color
+//                            secondaryLabelVisible: keyboard.secondaryLabelsVisible
+                            keyColor: color //keyboard.keyColor
+//                            keyImageLeft: keyboard.keyImageLeft
+//                            keyImageRight: keyboard.keyImageRight
+//                            keyImageCenter: keyboard.keyImageCenter
                             keyPressedColor: keyboard.keyPressedColor
-                            keyPressedColorOpacity: keyboard.keyPressedColorOpacity
+                            keyPosition: index / keyboard.columns
                             keyBounds: keyboard.keyBounds
+                            keyRadius: keyboard.keyRadius
+                            isChar: command === undefined
                             isChekable: checkable
                             isChecked: isChekable &&
                                        command &&
@@ -160,9 +129,9 @@ Item {
 
                                 if (labelSplit[1]) secondaryLabels = labelSplit[1];
 
-                                if (labelSplit[0] === '!')
-                                    command = params.split(/[!|]+/)[1];
-                                else
+                                if (labelSplit[0] !== '!')
+//                                    command = params.split(/[!|]+/)[1];
+//                                else
                                     command = params.split(/[!]+/)[1];
                             }
 
@@ -174,30 +143,74 @@ Item {
                                     switch(commandList[0])
                                     {
                                         case "source":
+                                            keyboard.allUpperCase = false
                                             keyboard.switchSource(commandList[1])
                                             if(doSwitchSource) keyboard.source = commandList[1]
                                             return;
                                         case "shift":
                                             keyboard.allUpperCase = !keyboard.allUpperCase
+                                            keyboard.allUpperCaseFixed = false
                                             return;
                                         case "backspace":
                                             keyboard.keyClicked('\b');
                                             target.text = target.text.substring(0,target.text.length-1)
                                             return;
                                         case "enter":
+                                            keyboard.allUpperCase = false
                                             keyboard.enterClicked()
                                             return;
                                         case "tab":
                                             keyboard.keyClicked('\t');
                                             target.text = target.text + "   "
                                             return;
+                                        case "exit":
+                                            keyboard.allUpperCase = false
+                                            keyboard.exitClicked()
+                                            return;
+                                        case "space":
+                                            keyboard.keyClicked(' ');
+                                            target.text = target.text + " "
+                                            return;
                                         default: return;
                                     }
                                 }
                                 if (mainLabel.length === 1)
                                     root.emitKeyClicked(mainLabel);
+
+                                if(!keyboard.allUpperCaseFixed)
+                                    keyboard.allUpperCase = false
                             }
                             onAlternatesClicked: root.emitKeyClicked(symbol);
+                            onLongPress: {
+                                if (command)
+                                {
+                                    var commandList = command.split(":");
+
+                                    switch(commandList[0])
+                                    {
+                                        case "backspace":
+                                            backspaceTimer.start()
+                                            return;
+                                        case "shift":
+                                            keyboard.allUpperCaseFixed = !keyboard.allUpperCaseFixed
+                                            keyboard.allUpperCase = keyboard.allUpperCaseFixed
+                                            return;
+                                        default: return;
+                                    }
+                                }
+                            }
+                            onReleased: backspaceTimer.stop()
+
+                            Timer {
+                                id: backspaceTimer
+                                interval: 50
+                                running: false
+                                repeat: true
+                                onTriggered: {
+                                    keyboard.keyClicked('\b');
+                                    target.text = target.text.substring(0,target.text.length-1)
+                                }
+                            }
                         }
                     }
                 }

@@ -38,7 +38,7 @@
     <Row>
         <Key labels = "123!source:keyboard_num.xml" ratio = "1.5"/>
         <Key labels = "Us!source:keyboard_ru.xml" ratio = "1"/>
-        <Key labels = " |" ratio = "5"/>
+        <Key labels = " !space" ratio = "5"/>
         <Key labels = ".|," ratio = "1"/>
         <Key labels = "↵!enter" ratio = "1.5"/>
     </Row>

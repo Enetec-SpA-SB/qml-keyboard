@@ -24,7 +24,7 @@
         <Key labels = ")|" ratio = "1"/>
     </Row>
     <Row>
-        <Key labels = "=\&lt;!source:keyboard_one_sym.xml" ratio = "1.5"/>
+        <Key labels = "&#8593;!shift" ratio = "1.5" icon = "icons/shift.svg" checkable = "true"/>
         <Key labels = "*|" ratio = "1"/>
         <Key labels = "&quot;|" ratio = "1"/>
         <Key labels = "'|" ratio = "1"/>
@@ -32,13 +32,13 @@
         <Key labels = ";|" ratio = "1"/>
         <Key labels = "!|" ratio = "1"/>
         <Key labels = "?|" ratio = "1"/>
-        <Key labels = "⌫!backspace" ratio = "1.5"/>
+        <Key labels = "⌫!backspace" icon = "icons/backspace.svg" ratio = "1.5"/>
     </Row>
     <Row>
         <Key labels = "ABC!source:keyboard_one.xml" ratio = "2.25"/>
         <Key labels = "_" ratio = "1"/>
-        <Key labels = " |" ratio = "3.5"/>
+        <Key labels = " !space" ratio = "3.5"/>
         <Key labels = "/|" ratio = "1"/>
-        <Key labels = "↵!enter" ratio = "2.25"/>
+        <Key labels = "↵!enter" icon = "icons/enter.svg" ratio = "2.25"/>
     </Row>
 </Keyboard>
