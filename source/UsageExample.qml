@@ -49,7 +49,7 @@ Item {
         anchors.rightMargin: Math.min(parent.width * 0.05, parent.height * 0.05)
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Math.min(parent.width * 0.05, parent.height * 0.05)
-        source: "file:///home/marco/Desktop/enetecRepos/mycomfort_files/files/config/qml-keyboard/source/Keyboard.qml"
+        source: "file:///home/marco/Desktop/awsRepos/mycomfort_files/update/config/qml-keyboard/source/Keyboard.qml"
         asynchronous: true
 
         onLoaded: {

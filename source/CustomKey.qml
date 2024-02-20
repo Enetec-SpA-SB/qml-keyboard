@@ -49,8 +49,8 @@ Item {
             anchors.centerIn: parent
             visible: iconSource ? true : false
             source: iconSource
-            sourceSize.width: key.width * 0.6
             sourceSize.height: key.height * 0.6
+            fillMode: Image.PreserveAspectFit
         }
 
         Text {
@@ -60,7 +60,7 @@ Item {
             color: mainFontColor
             visible: iconSource ? false : true
 
-            font.pointSize: mainFontSize
+            font.pixelSize: 1.33 * mainFontSize
             font.family: mainFontFamily
             font.capitalization: upperCase ? Font.AllUppercase : Font.MixedCase
         }
@@ -86,7 +86,7 @@ Item {
         Text {
             anchors.centerIn: parent
             text: mainLabel
-            font.pointSize: mainFontSize * 2
+            font.pixelSize: 1.33 * mainFontSize * 2
             font.weight: Font.Light
             font.family: mainFontFamily
             font.capitalization: upperCase ? Font.AllUppercase :
