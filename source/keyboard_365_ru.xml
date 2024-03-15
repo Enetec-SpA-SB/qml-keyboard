@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Keyboard>
+    <Row>
+        <Key labels = "й|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "ц|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "у|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "к|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "е|ё" ratio = "0.91" color = "#191919"/>
+        <Key labels = "н|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "г|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "ш|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "щ|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "з|" ratio = "0.91" color = "#191919"/>
+		<Key labels = "х|" ratio = "0.91" color = "#191919"/>
+    </Row>
+    <Row>
+        <Key labels = "ф|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "ы|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "в|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "а|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "п|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "р|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "о|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "л|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "д|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "ж|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "э|" ratio = "0.91" color = "#191919"/>
+    </Row>
+    <Row>
+        <Key labels = "&#8593;!shift" ratio = "0.91" icon = "icons/shift.svg" checkable = "true" color = "#333333"/>
+        <Key labels = "я|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "ч|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "с|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "м|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "и|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "т|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "ь|ъ" ratio = "0.91" color = "#191919"/>
+        <Key labels = "б|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "ю|" ratio = "0.91" color = "#191919"/>
+        <Key labels = "⌫!backspace" icon = "icons/back.svg" ratio = "0.91" color = "#333333"/>
+    </Row>
+    <Row>
+        <Key labels = "123#!source:keyboard_365_num.xml" ratio = "2" color = "#333333"/>
+        <Key labels = " !space" ratio = "4" color = "#333333"/>
+        <Key labels = "exit!exit" icon = "icons/exit.svg" ratio = "2" color = "#333333"/>
+		<Key labels = "↵!enter" icon = "icons/check.svg" ratio = "2" color = "#BAB143"/>
+    </Row>
+</Keyboard>
