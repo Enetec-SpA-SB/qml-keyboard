@@ -43,8 +43,8 @@
         <Key labels = "⌫!backspace" icon = "icons/back.svg" ratio = "0.83" color = "#333333"/>
     </Row>
     <Row>
-        <Key labels = "123#!source:keyboard_365_cyrillic_num.xml" ratio = "1.66" color = "#333333"/>
-        <Key labels = " !space" ratio = "5.02" color = "#333333"/>
+        <Key labels = "123#!source:keyboard_365_cyrillic_num.xml" ratio = "2" color = "#333333"/>
+        <Key labels = " !space" ratio = "4.68" color = "#333333"/>
         <Key labels = "exit!exit" icon = "icons/exit.svg" ratio = "1.66" color = "#333333"/>
 		<Key labels = "↵!enter" icon = "icons/check.svg" ratio = "1.66" color = "#BAB143"/>
     </Row>

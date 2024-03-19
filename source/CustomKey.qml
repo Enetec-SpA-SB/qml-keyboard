@@ -17,7 +17,7 @@ Item {
 
     property var mainFontFamily: "Droid Sans"
     property color mainFontColor: "white"
-    property int mainFontSize: 36
+    property int mainFontSize: 59
 
 //    property var secondaryFontFamily: "Droid Sans"
 //    property color secondaryFontColor: "white"
@@ -49,7 +49,10 @@ Item {
             anchors.centerIn: parent
             visible: iconSource ? true : false
             source: iconSource
-            sourceSize.height: key.height * 0.6
+			width: key.width * 0.6
+			height: key.height * 0.6
+            sourceSize.width: width
+            sourceSize.height: height
             fillMode: Image.PreserveAspectFit
         }
 
@@ -60,7 +63,7 @@ Item {
             color: mainFontColor
             visible: iconSource ? false : true
 
-            font.pixelSize: 1.33 * mainFontSize
+            font.pixelSize: mainFontSize
             font.family: mainFontFamily
             font.capitalization: upperCase ? Font.AllUppercase : Font.MixedCase
         }
@@ -86,7 +89,7 @@ Item {
         Text {
             anchors.centerIn: parent
             text: mainLabel
-            font.pixelSize: 1.33 * mainFontSize * 2
+            font.pixelSize: mainFontSize * 2
             font.weight: Font.Light
             font.family: mainFontFamily
             font.capitalization: upperCase ? Font.AllUppercase :
